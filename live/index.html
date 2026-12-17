@@ -284,12 +284,20 @@
             Version 3
           </button>
 
-          <button type="button" class="tab-btn is-active" id="btnV4" onclick="selectVersion('4')">
+          <button type="button" class="tab-btn" id="btnV4" onclick="selectVersion('4')">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <rect x="1.75" y="3" width="12.5" height="10" rx="1.4" stroke="currentColor" stroke-width="1.3" />
               <path d="M5 8H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
             </svg>
             Version 4
+          </button>
+
+          <button type="button" class="tab-btn is-active" id="btnV5" onclick="selectVersion('5')">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="5" stroke="currentColor" stroke-width="1.3" />
+              <path d="M2.5 8H13.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+            </svg>
+            Version 5
           </button>
         </nav>
 
@@ -299,13 +307,13 @@
         </div>
 
         <div class="dl-group">
-          <a class="dl-link" id="dlPdf" href="kasper-live-decembre-v4-16x9.pdf?v=8" download>
+          <a class="dl-link" id="dlPdf" href="kasper-live-decembre-v5-16x9.pdf?v=9" download>
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             PDF
           </a>
-          <a class="dl-link" id="dlPptx" href="kasper-live-decembre-v4-16x9.pptx?v=8" download>
+          <a class="dl-link" id="dlPptx" href="kasper-live-decembre-v5-16x9.pptx?v=9" download>
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -322,7 +330,7 @@
       <section class="slide-item">
         <div class="slide-meta">
           <span class="slide-idx">01</span>
-          <a class="slide-dl" id="dlS1" href="v4-slide-1-programme.png?v=8" download="kasper-v4-slide-01.png">
+          <a class="slide-dl" id="dlS1" href="v5-slide-1-programme.png?v=9" download="kasper-v5-slide-01.png">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -330,14 +338,14 @@
           </a>
         </div>
         <div class="slide-frame" onclick="openLightbox('s1Img')">
-          <img id="s1Img" src="v4-slide-1-programme.png?v=8" alt="Slide 01" />
+          <img id="s1Img" src="v5-slide-1-programme.png?v=9" alt="Slide 01" />
         </div>
       </section>
 
       <section class="slide-item">
         <div class="slide-meta">
           <span class="slide-idx">02</span>
-          <a class="slide-dl" id="dlS2" href="v4-slide-2-parcours.png?v=8" download="kasper-v4-slide-02.png">
+          <a class="slide-dl" id="dlS2" href="v5-slide-2-parcours.png?v=9" download="kasper-v5-slide-02.png">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -345,14 +353,14 @@
           </a>
         </div>
         <div class="slide-frame" onclick="openLightbox('s2Img')">
-          <img id="s2Img" src="v4-slide-2-parcours.png?v=8" alt="Slide 02" />
+          <img id="s2Img" src="v5-slide-2-parcours.png?v=9" alt="Slide 02" />
         </div>
       </section>
 
       <section class="slide-item">
         <div class="slide-meta">
           <span class="slide-idx">03</span>
-          <a class="slide-dl" id="dlS3" href="v4-slide-3-chiffre.png?v=8" download="kasper-v4-slide-03.png">
+          <a class="slide-dl" id="dlS3" href="v5-slide-3-chiffre.png?v=9" download="kasper-v5-slide-03.png">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -360,7 +368,7 @@
           </a>
         </div>
         <div class="slide-frame" onclick="openLightbox('s3Img')">
-          <img id="s3Img" src="v4-slide-3-chiffre.png?v=8" alt="Slide 03" />
+          <img id="s3Img" src="v5-slide-3-chiffre.png?v=9" alt="Slide 03" />
         </div>
       </section>
     </main>
@@ -379,60 +387,70 @@
     const VERSIONS = {
       "1": {
         main: "1",
-        pdfHref: "kasper-live-decembre-16x9.pdf?v=8",
-        pptxHref: "kasper-live-decembre-16x9.pptx?v=8",
+        pdfHref: "kasper-live-decembre-16x9.pdf?v=9",
+        pptxHref: "kasper-live-decembre-16x9.pptx?v=9",
         showFigma: true,
         prefix: "kasper-v1",
-        s1: "kasper-live-slide-1-programme.png?v=8",
-        s2: "kasper-live-slide-2-parcours.png?v=8",
-        s3: "kasper-live-slide-3-chiffre.png?v=8"
+        s1: "kasper-live-slide-1-programme.png?v=9",
+        s2: "kasper-live-slide-2-parcours.png?v=9",
+        s3: "kasper-live-slide-3-chiffre.png?v=9"
       },
       "2a": {
         main: "2",
-        pdfHref: "kasper-live-decembre-v2-16x9.pdf?v=8",
-        pptxHref: "kasper-live-decembre-v2-16x9.pptx?v=8",
+        pdfHref: "kasper-live-decembre-v2-16x9.pdf?v=9",
+        pptxHref: "kasper-live-decembre-v2-16x9.pptx?v=9",
         showFigma: false,
         prefix: "kasper-v2a",
-        s1: "v2-slide-1-programme.png?v=8",
-        s2: "v2-slide-2-parcours.png?v=8",
-        s3: "v2-slide-3-chiffre.png?v=8"
+        s1: "v2-slide-1-programme.png?v=9",
+        s2: "v2-slide-2-parcours.png?v=9",
+        s3: "v2-slide-3-chiffre.png?v=9"
       },
       "2b": {
         main: "2",
-        pdfHref: "kasper-live-decembre-v2b-16x9.pdf?v=8",
-        pptxHref: "kasper-live-decembre-v2b-16x9.pptx?v=8",
+        pdfHref: "kasper-live-decembre-v2b-16x9.pdf?v=9",
+        pptxHref: "kasper-live-decembre-v2b-16x9.pptx?v=9",
         showFigma: false,
         prefix: "kasper-v2b",
-        s1: "v2b-slide-1-programme.png?v=8",
-        s2: "v2b-slide-2-parcours.png?v=8",
-        s3: "v2b-slide-3-chiffre.png?v=8"
+        s1: "v2b-slide-1-programme.png?v=9",
+        s2: "v2b-slide-2-parcours.png?v=9",
+        s3: "v2b-slide-3-chiffre.png?v=9"
       },
       "3": {
         main: "3",
-        pdfHref: "kasper-live-decembre-v3-16x9.pdf?v=8",
-        pptxHref: "kasper-live-decembre-v3-16x9.pptx?v=8",
+        pdfHref: "kasper-live-decembre-v3-16x9.pdf?v=9",
+        pptxHref: "kasper-live-decembre-v3-16x9.pptx?v=9",
         showFigma: false,
         prefix: "kasper-v3",
-        s1: "v3-slide-1-programme.png?v=8",
-        s2: "v3-slide-2-parcours.png?v=8",
-        s3: "v3-slide-3-chiffre.png?v=8"
+        s1: "v3-slide-1-programme.png?v=9",
+        s2: "v3-slide-2-parcours.png?v=9",
+        s3: "v3-slide-3-chiffre.png?v=9"
       },
       "4": {
         main: "4",
-        pdfHref: "kasper-live-decembre-v4-16x9.pdf?v=8",
-        pptxHref: "kasper-live-decembre-v4-16x9.pptx?v=8",
+        pdfHref: "kasper-live-decembre-v4-16x9.pdf?v=9",
+        pptxHref: "kasper-live-decembre-v4-16x9.pptx?v=9",
         showFigma: false,
         prefix: "kasper-v4",
-        s1: "v4-slide-1-programme.png?v=8",
-        s2: "v4-slide-2-parcours.png?v=8",
-        s3: "v4-slide-3-chiffre.png?v=8"
+        s1: "v4-slide-1-programme.png?v=9",
+        s2: "v4-slide-2-parcours.png?v=9",
+        s3: "v4-slide-3-chiffre.png?v=9"
+      },
+      "5": {
+        main: "5",
+        pdfHref: "kasper-live-decembre-v5-16x9.pdf?v=9",
+        pptxHref: "kasper-live-decembre-v5-16x9.pptx?v=9",
+        showFigma: false,
+        prefix: "kasper-v5",
+        s1: "v5-slide-1-programme.png?v=9",
+        s2: "v5-slide-2-parcours.png?v=9",
+        s3: "v5-slide-3-chiffre.png?v=9"
       }
     };
 
     let lastV2 = "2b";
 
     function selectVersion(key, pushHash = true) {
-      const k = VERSIONS[key] ? key : "4";
+      const k = VERSIONS[key] ? key : "5";
       const cfg = VERSIONS[k];
       if (cfg.main === "2") lastV2 = k;
 
@@ -440,6 +458,7 @@
       document.getElementById("btnV2").classList.toggle("is-active", cfg.main === "2");
       document.getElementById("btnV3").classList.toggle("is-active", cfg.main === "3");
       document.getElementById("btnV4").classList.toggle("is-active", cfg.main === "4");
+      document.getElementById("btnV5").classList.toggle("is-active", cfg.main === "5");
 
       const subWrap = document.getElementById("subV2Tabs");
       subWrap.classList.toggle("is-hidden", cfg.main !== "2");
@@ -491,8 +510,10 @@
         selectVersion("2b", false);
       } else if (h === "#v3" || vp === "3") {
         selectVersion("3", false);
-      } else {
+      } else if (h === "#v4" || vp === "4") {
         selectVersion("4", false);
+      } else {
+        selectVersion("5", false);
       }
     })();
   </script>
