@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasper Trading — Miniatures YouTube</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F5F3;
+      --surface: #FFFFFF;
+      --ink: #111111;
+      --muted: #6E6E73;
+      --border: rgba(17, 17, 17, 0.12);
+    }
+
+    body.is-dark {
+      --bg: #0F0F0F;
+      --surface: #181818;
+      --ink: #F1F1F1;
+      --muted: #AAAAAA;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 20px 16px 56px 16px;
+      -webkit-font-smoothing: antialiased;
+      transition: background 160ms ease, color 160ms ease;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .sub {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .theme-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 140ms ease;
+    }
+
+    .theme-btn:hover { border-color: var(--muted); }
+
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-idx {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 140ms ease;
+    }
+
+    .dl-btn:hover { border-color: var(--muted); }
+
+    .frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(10, 10, 12, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox.is-open { display: flex; }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 92vh;
+      border-radius: 6px;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(17, 17, 17, 0.85);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="bar">
+      <div class="title-group">
+        <span class="brand">Kasper Trading</span>
+        <span class="sub">Miniatures YouTube</span>
+      </div>
+
+      <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.4" />
+          <path d="M8 2.5A5.5 5.5 0 0 1 8 13.5V2.5Z" fill="currentColor" />
+        </svg>
+        <span id="themeLabel">Mode YouTube sombre</span>
+      </button>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <div class="card-meta">
+          <span class="card-idx">Concept 01</span>
+          <a class="dl-btn" href="miniature-1-trading-proof.png?v=1" download="kasper-miniature-01.png">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Télécharger PNG
+          </a>
+        </div>
+        <div class="frame" onclick="openLightbox('img1')">
+          <img id="img1" src="miniature-1-trading-proof.png?v=1" alt="Concept 01" />
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-meta">
+          <span class="card-idx">Concept 02</span>
+          <a class="dl-btn" href="miniature-2-split-5050.png?v=1" download="kasper-miniature-02.png">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Télécharger PNG
+          </a>
+        </div>
+        <div class="frame" onclick="openLightbox('img2')">
+          <img id="img2" src="miniature-2-split-5050.png?v=1" alt="Concept 02" />
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-meta">
+          <span class="card-idx">Concept 03</span>
+          <a class="dl-btn" href="miniature-3-cyclorama-occluded.png?v=1" download="kasper-miniature-03.png">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Télécharger PNG
+          </a>
+        </div>
+        <div class="frame" onclick="openLightbox('img3')">
+          <img id="img3" src="miniature-3-cyclorama-occluded.png?v=1" alt="Concept 03" />
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" aria-label="Fermer" onclick="closeLightbox()">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+    </button>
+    <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()" />
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const dark = document.body.classList.toggle("is-dark");
+      document.getElementById("themeLabel").textContent = dark ? "Mode YouTube clair" : "Mode YouTube sombre";
+    }
+
+    function openLightbox(imgId) {
+      document.getElementById("lightboxImg").src = document.getElementById(imgId).src;
+      document.getElementById("lightbox").classList.add("is-open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("is-open");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>
