@@ -75,6 +75,16 @@
       gap: 2px;
     }
 
+    .sub-tabs {
+      display: inline-flex;
+      background: rgba(17, 17, 17, 0.06);
+      padding: 3px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+
+    .sub-tabs.is-hidden { display: none; }
+
     .tab-btn {
       appearance: none;
       border: 0;
@@ -92,9 +102,23 @@
       transition: background 140ms ease, color 140ms ease;
     }
 
-    .tab-btn:hover { color: var(--ink); }
+    .sub-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease;
+    }
 
-    .tab-btn.is-active {
+    .tab-btn:hover, .sub-btn:hover { color: var(--ink); }
+
+    .tab-btn.is-active, .sub-btn.is-active {
       background: var(--surface);
       color: var(--ink);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
@@ -216,7 +240,7 @@
       cursor: pointer;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 780px) {
       .bar { gap: 12px; }
       .controls { width: 100%; justify-content: space-between; }
       .tab-btn { padding: 7px 10px; font-size: 13px; }
@@ -233,7 +257,7 @@
 
       <div class="controls">
         <nav class="tabs" aria-label="Versions">
-          <button type="button" class="tab-btn" id="btnV1" onclick="selectVersion(1)">
+          <button type="button" class="tab-btn" id="btnV1" onclick="selectVersion('1')">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <rect x="1.5" y="2.5" width="3.5" height="11" rx="0.8" stroke="currentColor" stroke-width="1.3" />
               <rect x="6.25" y="2.5" width="3.5" height="11" rx="0.8" stroke="currentColor" stroke-width="1.3" />
@@ -242,7 +266,7 @@
             Version 1
           </button>
 
-          <button type="button" class="tab-btn" id="btnV2" onclick="selectVersion(2)">
+          <button type="button" class="tab-btn is-active" id="btnV2" onclick="selectVersion(lastV2)">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <rect x="2" y="2" width="12" height="8.5" rx="1" stroke="currentColor" stroke-width="1.3" />
               <path d="M4.5 13.5H11.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
@@ -250,7 +274,7 @@
             Version 2
           </button>
 
-          <button type="button" class="tab-btn is-active" id="btnV3" onclick="selectVersion(3)">
+          <button type="button" class="tab-btn" id="btnV3" onclick="selectVersion('3')">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <rect x="2" y="2.5" width="5" height="11" rx="0.8" stroke="currentColor" stroke-width="1.3" />
               <rect x="9" y="2.5" width="5" height="5" rx="0.8" stroke="currentColor" stroke-width="1.3" />
@@ -260,14 +284,19 @@
           </button>
         </nav>
 
+        <div class="sub-tabs" id="subV2Tabs" aria-label="Variantes Version 2">
+          <button type="button" class="sub-btn" id="btnV2A" onclick="selectVersion('2a')">2A</button>
+          <button type="button" class="sub-btn is-active" id="btnV2B" onclick="selectVersion('2b')">2B</button>
+        </div>
+
         <div class="dl-group">
-          <a class="dl-link" id="dlPdf" href="kasper-live-decembre-v3-16x9.pdf?v=6" download>
+          <a class="dl-link" id="dlPdf" href="kasper-live-decembre-v2b-16x9.pdf?v=7" download>
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             PDF
           </a>
-          <a class="dl-link" id="dlPptx" href="kasper-live-decembre-v3-16x9.pptx?v=6" download>
+          <a class="dl-link" id="dlPptx" href="kasper-live-decembre-v2b-16x9.pptx?v=7" download>
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -284,7 +313,7 @@
       <section class="slide-item">
         <div class="slide-meta">
           <span class="slide-idx">01</span>
-          <a class="slide-dl" id="dlS1" href="v3-slide-1-programme.png?v=6" download="kasper-v3-slide-01.png">
+          <a class="slide-dl" id="dlS1" href="v2b-slide-1-programme.png?v=7" download="kasper-v2b-slide-01.png">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -292,14 +321,14 @@
           </a>
         </div>
         <div class="slide-frame" onclick="openLightbox('s1Img')">
-          <img id="s1Img" src="v3-slide-1-programme.png?v=6" alt="Slide 01" />
+          <img id="s1Img" src="v2b-slide-1-programme.png?v=7" alt="Slide 01" />
         </div>
       </section>
 
       <section class="slide-item">
         <div class="slide-meta">
           <span class="slide-idx">02</span>
-          <a class="slide-dl" id="dlS2" href="v3-slide-2-parcours.png?v=6" download="kasper-v3-slide-02.png">
+          <a class="slide-dl" id="dlS2" href="v2b-slide-2-parcours.png?v=7" download="kasper-v2b-slide-02.png">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -307,14 +336,14 @@
           </a>
         </div>
         <div class="slide-frame" onclick="openLightbox('s2Img')">
-          <img id="s2Img" src="v3-slide-2-parcours.png?v=6" alt="Slide 02" />
+          <img id="s2Img" src="v2b-slide-2-parcours.png?v=7" alt="Slide 02" />
         </div>
       </section>
 
       <section class="slide-item">
         <div class="slide-meta">
           <span class="slide-idx">03</span>
-          <a class="slide-dl" id="dlS3" href="v3-slide-3-chiffre.png?v=6" download="kasper-v3-slide-03.png">
+          <a class="slide-dl" id="dlS3" href="v2b-slide-3-chiffre.png?v=7" download="kasper-v2b-slide-03.png">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -322,7 +351,7 @@
           </a>
         </div>
         <div class="slide-frame" onclick="openLightbox('s3Img')">
-          <img id="s3Img" src="v3-slide-3-chiffre.png?v=6" alt="Slide 03" />
+          <img id="s3Img" src="v2b-slide-3-chiffre.png?v=7" alt="Slide 03" />
         </div>
       </section>
     </main>
@@ -339,37 +368,64 @@
 
   <script>
     const VERSIONS = {
-      1: {
-        pdfHref: "kasper-live-decembre-16x9.pdf?v=6",
-        pptxHref: "kasper-live-decembre-16x9.pptx?v=6",
+      "1": {
+        main: "1",
+        pdfHref: "kasper-live-decembre-16x9.pdf?v=7",
+        pptxHref: "kasper-live-decembre-16x9.pptx?v=7",
         showFigma: true,
-        s1: "kasper-live-slide-1-programme.png?v=6",
-        s2: "kasper-live-slide-2-parcours.png?v=6",
-        s3: "kasper-live-slide-3-chiffre.png?v=6"
+        prefix: "kasper-v1",
+        s1: "kasper-live-slide-1-programme.png?v=7",
+        s2: "kasper-live-slide-2-parcours.png?v=7",
+        s3: "kasper-live-slide-3-chiffre.png?v=7"
       },
-      2: {
-        pdfHref: "kasper-live-decembre-v2-16x9.pdf?v=6",
-        pptxHref: "kasper-live-decembre-v2-16x9.pptx?v=6",
+      "2a": {
+        main: "2",
+        pdfHref: "kasper-live-decembre-v2-16x9.pdf?v=7",
+        pptxHref: "kasper-live-decembre-v2-16x9.pptx?v=7",
         showFigma: false,
-        s1: "v2-slide-1-programme.png?v=6",
-        s2: "v2-slide-2-parcours.png?v=6",
-        s3: "v2-slide-3-chiffre.png?v=6"
+        prefix: "kasper-v2a",
+        s1: "v2-slide-1-programme.png?v=7",
+        s2: "v2-slide-2-parcours.png?v=7",
+        s3: "v2-slide-3-chiffre.png?v=7"
       },
-      3: {
-        pdfHref: "kasper-live-decembre-v3-16x9.pdf?v=6",
-        pptxHref: "kasper-live-decembre-v3-16x9.pptx?v=6",
+      "2b": {
+        main: "2",
+        pdfHref: "kasper-live-decembre-v2b-16x9.pdf?v=7",
+        pptxHref: "kasper-live-decembre-v2b-16x9.pptx?v=7",
         showFigma: false,
-        s1: "v3-slide-1-programme.png?v=6",
-        s2: "v3-slide-2-parcours.png?v=6",
-        s3: "v3-slide-3-chiffre.png?v=6"
+        prefix: "kasper-v2b",
+        s1: "v2b-slide-1-programme.png?v=7",
+        s2: "v2b-slide-2-parcours.png?v=7",
+        s3: "v2b-slide-3-chiffre.png?v=7"
+      },
+      "3": {
+        main: "3",
+        pdfHref: "kasper-live-decembre-v3-16x9.pdf?v=7",
+        pptxHref: "kasper-live-decembre-v3-16x9.pptx?v=7",
+        showFigma: false,
+        prefix: "kasper-v3",
+        s1: "v3-slide-1-programme.png?v=7",
+        s2: "v3-slide-2-parcours.png?v=7",
+        s3: "v3-slide-3-chiffre.png?v=7"
       }
     };
 
-    function selectVersion(v, pushHash = true) {
-      const cfg = VERSIONS[v] || VERSIONS[3];
-      document.getElementById("btnV1").classList.toggle("is-active", v === 1);
-      document.getElementById("btnV2").classList.toggle("is-active", v === 2);
-      document.getElementById("btnV3").classList.toggle("is-active", v === 3);
+    let lastV2 = "2b";
+
+    function selectVersion(key, pushHash = true) {
+      const k = VERSIONS[key] ? key : "2b";
+      const cfg = VERSIONS[k];
+      if (cfg.main === "2") lastV2 = k;
+
+      document.getElementById("btnV1").classList.toggle("is-active", cfg.main === "1");
+      document.getElementById("btnV2").classList.toggle("is-active", cfg.main === "2");
+      document.getElementById("btnV3").classList.toggle("is-active", cfg.main === "3");
+
+      const subWrap = document.getElementById("subV2Tabs");
+      subWrap.classList.toggle("is-hidden", cfg.main !== "2");
+      document.getElementById("btnV2A").classList.toggle("is-active", k === "2a");
+      document.getElementById("btnV2B").classList.toggle("is-active", k === "2b");
+
       document.getElementById("dlPdf").href = cfg.pdfHref;
       document.getElementById("dlPptx").href = cfg.pptxHref;
       document.getElementById("dlFigma").classList.toggle("is-hidden", !cfg.showFigma);
@@ -379,14 +435,14 @@
       document.getElementById("s3Img").src = cfg.s3;
 
       document.getElementById("dlS1").href = cfg.s1;
-      document.getElementById("dlS1").setAttribute("download", "kasper-v" + v + "-slide-01.png");
+      document.getElementById("dlS1").setAttribute("download", cfg.prefix + "-slide-01.png");
       document.getElementById("dlS2").href = cfg.s2;
-      document.getElementById("dlS2").setAttribute("download", "kasper-v" + v + "-slide-02.png");
+      document.getElementById("dlS2").setAttribute("download", cfg.prefix + "-slide-02.png");
       document.getElementById("dlS3").href = cfg.s3;
-      document.getElementById("dlS3").setAttribute("download", "kasper-v" + v + "-slide-03.png");
+      document.getElementById("dlS3").setAttribute("download", cfg.prefix + "-slide-03.png");
 
       if (pushHash) {
-        history.replaceState(null, "", "#v" + v);
+        history.replaceState(null, "", "#v" + k);
       }
     }
 
@@ -405,13 +461,16 @@
 
     (function init() {
       const params = new URLSearchParams(window.location.search);
-      const vp = params.get("version");
-      if (window.location.hash === "#v1" || vp === "1") {
-        selectVersion(1, false);
-      } else if (window.location.hash === "#v2" || vp === "2") {
-        selectVersion(2, false);
+      const vp = (params.get("version") || "").toLowerCase();
+      const h = (window.location.hash || "").toLowerCase();
+      if (h === "#v1" || vp === "1") {
+        selectVersion("1", false);
+      } else if (h === "#v2a" || h === "#v2" || vp === "2a" || vp === "2") {
+        selectVersion("2a", false);
+      } else if (h === "#v3" || vp === "3") {
+        selectVersion("3", false);
       } else {
-        selectVersion(3, false);
+        selectVersion("2b", false);
       }
     })();
   </script>
