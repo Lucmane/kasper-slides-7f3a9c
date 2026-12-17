@@ -2,225 +2,255 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Kasper Trading — Live Décembre 16:9</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasper Trading — Live Décembre (Édition Éditoriale)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF8F5;
-      --ink: #111827;
-      --muted: #4B5563;
-      --border: #E5E7EB;
-      --coral: #FF4D2A;
+      --paper: #F6F4EF;
+      --ink: #0C0C0E;
+      --yellow: #FFD000;
+      --red: #E52521;
+      --blue: #1C4EE8;
+      --white: #FFFFFF;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-      background: var(--bg);
+      background: var(--paper);
       color: var(--ink);
-      min-height: 100vh;
-      padding: 18px 16px 36px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 20px 16px 48px 16px;
+      line-height: 1.45;
     }
-    .wrap {
-      width: 100%;
+
+    .container {
       max-width: 1120px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      margin: 0 auto;
     }
-    header {
+
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 18px;
-      border-radius: 16px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+      padding-bottom: 14px;
+      border-bottom: 2.5px solid var(--ink);
+      margin-bottom: 24px;
     }
-    .brand { display: flex; flex-direction: column; gap: 2px; }
-    .brand strong { font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; }
-    .brand strong span { color: var(--coral); }
-    .brand small { color: var(--muted); font-size: 12.5px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: var(--yellow);
+      padding: 6px 12px;
+      border-radius: 4px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    h1 .italic-mark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      background: var(--yellow);
+      padding: 0 10px 2px 8px;
+      border-bottom: 3px solid var(--ink);
+      display: inline-block;
+    }
+
+    .lead {
+      font-size: 16px;
+      font-weight: 500;
+      color: #2A2A32;
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--ink);
-      background: #FFFFFF;
-      color: var(--ink);
+      gap: 10px;
+      padding: 13px 20px;
+      border-radius: 6px;
+      border: 2px solid var(--ink);
+      font-size: 15px;
+      font-weight: 800;
       text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      transition: transform 120ms ease;
     }
-    .btn--primary {
-      background: var(--coral);
-      border-color: var(--coral);
-      color: #FFFFFF;
+
+    .btn:active { transform: translate(2px, 2px); }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      box-shadow: 4px 4px 0 var(--ink);
     }
-    .stage {
-      border-radius: 18px;
+
+    .btn-secondary {
+      background: var(--yellow);
+      color: var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: var(--white);
+      box-shadow: 4px 4px 0 var(--blue);
+    }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .slide-card {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 8px;
+      box-shadow: 6px 6px 0 var(--ink);
       overflow: hidden;
-      background: #101736;
-      border: 1px solid var(--border);
-      box-shadow: 0 22px 48px -20px rgba(17, 24, 39, 0.25);
-      touch-action: pan-y;
     }
-    .slide-img {
+
+    .slide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 2px solid var(--ink);
+      background: var(--paper);
+    }
+
+    .slide-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 9px;
+      border-radius: 4px;
+      border: 1.5px solid var(--ink);
+    }
+
+    .n1 { background: var(--red); color: var(--white); }
+    .n2 { background: var(--blue); color: var(--white); }
+    .n3 { background: var(--yellow); color: var(--ink); }
+
+    .slide-name {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .slide-card img {
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 16 / 9;
-      object-fit: contain;
     }
-    .controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 2px solid var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      color: #52525B;
     }
-    .dots { display: flex; align-items: center; gap: 8px; }
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: 1.5px solid var(--ink);
-      background: transparent;
-      cursor: pointer;
-    }
-    .dot.is-active {
-      width: 24px;
-      border-radius: 999px;
-      background: var(--coral);
-      border-color: var(--coral);
-    }
-    .counter { font-size: 13px; font-weight: 700; color: var(--muted); }
-    .counter span { color: var(--ink); }
-    .list-view { display: none; flex-direction: column; gap: 16px; }
-    body.is-list .stage, body.is-list .controls { display: none; }
-    body.is-list .list-view { display: flex; }
-    .list-item {
-      border-radius: 16px;
-      overflow: hidden;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-    }
-    .list-item__bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      font-size: 13px;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-    }
-    .list-item__bar a { color: var(--coral); text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <div class="brand">
-        <strong>KASPER <span>TRADING</span> · LIVE DÉCEMBRE</strong>
-        <small>Programme 3 jours · Parcours en 6 repères · 2.800.000 $</small>
-      </div>
-      <div class="actions">
-        <button class="btn" id="modeBtn" type="button">Vue liste</button>
-        <a class="btn btn--primary" href="kasper-live-decembre-16x9.pdf" download>Télécharger PDF</a>
-        <a class="btn" href="kasper-live-decembre-16x9.pptx" download>Télécharger PPTX</a>
-      </div>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">KASPER TRADING ACADÉMIE</div>
+      <div class="badge">LIVE DÉCEMBRE · ÉDITION V2</div>
     </header>
 
-    <section class="stage" id="stage" aria-label="Diapositive active">
-      <img class="slide-img" id="activeImg" src="kasper-live-slide-1-programme.png" alt="Slide 1 — Programme 3 jours" />
-    </section>
+    <h1>
+      Slides Live Décembre — <span class="italic-mark">Bold Editorial</span>
+    </h1>
+    <p class="lead">
+      3 slides 16:9 haute lisibilité : programme continu sur 3 soirs (Ce soir, Demain, Après-demain), parcours synthétisé en 6 blocs, et slide d’interaction communauté.
+    </p>
 
-    <nav class="controls" aria-label="Navigation">
-      <button class="btn" id="prevBtn" type="button">← Préc.</button>
-      <div class="dots" id="dots"></div>
-      <div class="counter"><span id="idxText">01</span> / 03</div>
-      <button class="btn" id="nextBtn" type="button">Suiv. →</button>
-    </nav>
+    <div class="actions">
+      <a class="btn btn-primary" href="kasper-live-decembre-16x9.pdf?v=2" download>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M9 2.5V11.5M9 11.5L5.5 8M9 11.5L12.5 8M3 14.5H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Télécharger PDF (16:9)
+      </a>
+      <a class="btn btn-secondary" href="kasper-live-decembre-16x9.pptx?v=2" download>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M9 2.5V11.5M9 11.5L5.5 8M9 11.5L12.5 8M3 14.5H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Télécharger PowerPoint (.pptx)
+      </a>
+      <a class="btn btn-dark" href="https://www.figma.com/slides/MEOSrwBoR22VFY0Psg7fpg" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M7 11L11 7M8.5 5.5L10 4C11.38 2.62 13.62 2.62 15 4C16.38 5.38 16.38 7.62 15 9L13.5 10.5M9.5 12.5L8 14C6.62 15.38 4.38 15.38 3 14C1.62 12.62 1.62 10.38 3 9L4.5 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        Ouvrir Figma Slides
+      </a>
+    </div>
 
-    <section class="list-view" id="listView">
-      <article class="list-item">
-        <img class="slide-img" src="kasper-live-slide-1-programme.png" alt="Slide 1 — Programme 3 jours" />
-        <div class="list-item__bar"><span>01 · Programme 3 jours</span><a href="kasper-live-slide-1-programme.png" download>Télécharger PNG</a></div>
+    <main class="deck">
+      <article class="slide-card">
+        <div class="slide-head">
+          <span class="slide-name">Slide 1 — Programme sur 3 soirs</span>
+          <span class="slide-num n1">SLIDE 01</span>
+        </div>
+        <img src="kasper-live-slide-1-programme.png?v=2" alt="Slide 1 : Pourquoi décembre est un mois si spécial à trader — Ce soir, Demain, Après-demain" />
       </article>
-      <article class="list-item">
-        <img class="slide-img" src="kasper-live-slide-2-parcours.png" alt="Slide 2 — Mon parcours en 6 repères" />
-        <div class="list-item__bar"><span>02 · Mon parcours en 6 repères</span><a href="kasper-live-slide-2-parcours.png" download>Télécharger PNG</a></div>
+
+      <article class="slide-card">
+        <div class="slide-head">
+          <span class="slide-name">Slide 2 — Parcours Kasper (6 blocs)</span>
+          <span class="slide-num n2">SLIDE 02</span>
+        </div>
+        <img src="kasper-live-slide-2-parcours.png?v=2" alt="Slide 2 : Qui je suis et mon parcours en 6 blocs" />
       </article>
-      <article class="list-item">
-        <img class="slide-img" src="kasper-live-slide-3-chiffre.png" alt="Slide 3 — 2.800.000 $" />
-        <div class="list-item__bar"><span>03 · 2.800.000 $ — Interaction chat</span><a href="kasper-live-slide-3-chiffre.png" download>Télécharger PNG</a></div>
+
+      <article class="slide-card">
+        <div class="slide-head">
+          <span class="slide-name">Slide 3 — Interaction Chat (2.800.000$)</span>
+          <span class="slide-num n3">SLIDE 03</span>
+        </div>
+        <img src="kasper-live-slide-3-chiffre.png?v=2" alt="Slide 3 : À votre avis, à quoi correspond ce chiffre ? 2.800.000$" />
       </article>
-    </section>
-  </main>
+    </main>
 
-  <script>
-    (function () {
-      const slides = [
-        { src: "kasper-live-slide-1-programme.png", alt: "Slide 1 — Programme 3 jours" },
-        { src: "kasper-live-slide-2-parcours.png", alt: "Slide 2 — Mon parcours en 6 repères" },
-        { src: "kasper-live-slide-3-chiffre.png", alt: "Slide 3 — 2.800.000 $" }
-      ];
-      let current = 0;
-      const img = document.getElementById("activeImg");
-      const idxText = document.getElementById("idxText");
-      const dotsEl = document.getElementById("dots");
-      const modeBtn = document.getElementById("modeBtn");
-
-      slides.forEach((_, i) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "dot" + (i === 0 ? " is-active" : "");
-        b.addEventListener("click", () => show(i));
-        dotsEl.appendChild(b);
-      });
-
-      function show(i) {
-        current = (i + slides.length) % slides.length;
-        img.src = slides[current].src;
-        img.alt = slides[current].alt;
-        idxText.textContent = "0" + (current + 1);
-        Array.from(dotsEl.children).forEach((d, j) => d.classList.toggle("is-active", j === current));
-      }
-
-      document.getElementById("prevBtn").addEventListener("click", () => show(current - 1));
-      document.getElementById("nextBtn").addEventListener("click", () => show(current + 1));
-      modeBtn.addEventListener("click", () => {
-        const isList = document.body.classList.toggle("is-list");
-        modeBtn.textContent = isList ? "Vue diaporama" : "Vue liste";
-      });
-
-      window.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight" || e.key === " ") show(current + 1);
-        if (e.key === "ArrowLeft") show(current - 1);
-      });
-
-      let startX = null;
-      const stage = document.getElementById("stage");
-      stage.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
-      stage.addEventListener("touchend", (e) => {
-        if (startX === null) return;
-        const dx = e.changedTouches[0].clientX - startX;
-        if (Math.abs(dx) > 40) show(dx < 0 ? current + 1 : current - 1);
-        startX = null;
-      }, { passive: true });
-    })();
-  </script>
+    <footer>
+      *Gains déclarés, non représentatifs. Les performances passées ne préjugent pas des performances futures.
+    </footer>
+  </div>
 </body>
 </html>
